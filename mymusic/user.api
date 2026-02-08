@@ -1,0 +1,38 @@
+syntax = "v1"
+
+type RegisterReq {
+	Username string `json:"username"`
+	Password string `json:"password"`
+}
+
+type RegisterResp {}
+
+type LoginReq {
+	Username string `json:"username"`
+	Password string `json:"password"`
+}
+
+type LoginResp {
+	Token string `json:"token"`
+}
+
+type UserInfoResp {
+	Username string json:username`
+	ID       int64  `json:id`
+}
+
+@server (
+	group:  acount
+	prefix: v1
+)
+service user-api {
+	@handler register
+	post /user/register (RegisterReq) returns (RegisterResp)
+
+	@handler login
+	post /user/login (LoginReq) returns (LoginResp)
+
+	@handler getUserInfo
+	get /user/info returns (UserInfoResp)
+}
+

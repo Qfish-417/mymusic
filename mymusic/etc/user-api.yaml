@@ -1,0 +1,15 @@
+Name: user-api
+Host: 0.0.0.0
+Port: 8888
+mysqlConfig:
+  datasource: "root:mysql@tcp(127.0.0.1:3306)/ding?charset=utf8mb4&parseTime=true&loc=Local"
+  connectTimeOut: 10
+auth:
+  secret: "secret123456"
+  expire: 86400
+RedisConfig:
+  Host: "127.0.0.1:6379"
+  Type: node
+  Tls: false
+  Nonblock: false
+  PingTimeout: "1s"
